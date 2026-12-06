@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishlist — SmartCart</title>
+    <meta name="theme-color" content="#0b0b0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="wishlist">
+
+<div id="site-header"></div>
+
+<main class="page">
+    <div class="container">
+        <nav class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight" data-size="14"></span><span>Wishlist</span></nav>
+        <div class="page-title">
+            <h1>Wishlist <span id="wishlistCount">0 items</span></h1>
+            <a href="index.html#shop" class="link-arrow">Continue shopping <span data-icon="arrowRight" data-size="16"></span></a>
+        </div>
+
+        <div class="grid grid-4" id="wishlistGrid"></div>
+
+        <div class="empty-state" id="wishlistEmpty" style="display:none;">
+            <div class="empty-ic" data-icon="heart" data-size="30"></div>
+            <h3>No saved items yet</h3>
+            <p>Tap the heart on any product to save it here for later.</p>
+            <a href="index.html#shop" class="btn btn-dark">Browse products</a>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

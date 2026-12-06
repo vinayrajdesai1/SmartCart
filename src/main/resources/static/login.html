@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in — SmartCart</title>
+    <meta name="theme-color" content="#08080b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login">
+
+<div class="au">
+    <aside class="au-stage" aria-hidden="true">
+        <div class="au-aurora"><span></span><span></span><span></span></div>
+        <div class="au-grid"></div>
+
+        <div class="au-top">
+            <a href="index.html" class="brand brand-light" data-brand tabindex="-1"></a>
+            <span class="au-pill"><i class="au-dot"></i> Flash deals drop daily</span>
+        </div>
+
+        <div class="au-copy">
+            <h1 class="au-hero">
+                <span class="w"><span>Welcome</span></span> <span class="w"><span style="animation-delay:.08s">back.</span></span><br>
+                <span class="w"><span style="animation-delay:.16s">Your</span></span>
+                <span class="au-rotator" data-rotate="desk,cart,setup,deals"></span><br>
+                <span class="w"><span style="animation-delay:.24s">missed</span></span> <span class="w"><span style="animation-delay:.32s">you.</span></span>
+            </h1>
+            <p class="au-sub">Sign in to pick up where you left off: your cart, live order tracking and member prices.</p>
+
+            <div class="au-float">
+                <div class="au-float-inner" data-parallax>
+                    <div class="au-pcard c1"><img src="images/P106.jpg" alt=""><b>Headphones</b><div class="row">₹1,999 <span class="tag">In stock</span></div></div>
+                    <div class="au-pcard c2"><img src="images/P102.jpg" alt=""><b>Mechanical Keyboard</b><div class="row">₹2,499 <span class="tag">VIP −10%</span></div></div>
+                    <div class="au-pcard c3"><img src="images/P108.jpg" alt=""><b>Desk Lamp</b><div class="row">₹1,299 <span class="tag">New</span></div></div>
+                </div>
+            </div>
+
+            <div class="au-ticker" data-ticker>
+                <div><span class="ic-wrap" data-icon="truck" data-size="16"></span><span><b>Live tracking</b> · watch your order move, no refresh</span></div>
+                <div><span class="ic-wrap" data-icon="zap" data-size="16"></span><span><b>Flash sales</b> · limited units, fair for everyone</span></div>
+                <div><span class="ic-wrap" data-icon="crown" data-size="16"></span><span><b>Member prices</b> · up to 10% off every order</span></div>
+                <div><span class="ic-wrap" data-icon="shield" data-size="16"></span><span><b>Secure checkout</b> · encrypted passwords, protected sessions</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="au-main">
+        <a href="index.html" class="au-back"><span data-icon="arrowLeft" data-size="16"></span> Back to shop</a>
+
+        <div class="au-card">
+            <nav class="au-switch" data-active="login" aria-label="Sign in or create an account">
+                <span class="au-switch-pill"></span>
+                <a href="login.html" aria-current="page">Sign in</a>
+                <a href="signup.html" data-switch>Create account</a>
+            </nav>
+
+            <h2 class="au-title au-in">Welcome back <span class="wave">👋</span></h2>
+            <p class="au-caption au-in">Enter your details to sign in to SmartCart.</p>
+
+            <div class="au-alert" id="authAlert" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="au-field au-in" data-check="email">
+                    <span class="lead" data-icon="mail" data-size="19"></span>
+                    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+                    <label for="email">Email address</label>
+                    <span class="tick" data-icon="check" data-size="14"></span>
+                </div>
+                <div class="au-field has-eye au-in">
+                    <span class="lead" data-icon="lock" data-size="19"></span>
+                    <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                    <label for="password">Password</label>
+                    <button type="button" class="au-eye" data-eye="password" aria-label="Show password"><span class="ic-on" data-icon="eye" data-size="19"></span><span class="ic-off" data-icon="eyeOff" data-size="19"></span></button>
+                </div>
+                <div class="au-caps" id="capsWarn"><span data-icon="alert" data-size="14"></span> Caps Lock is on</div>
+
+                <button type="submit" class="au-submit au-in" id="loginBtn">
+                    <span class="label">Sign in</span>
+                    <span class="arrow" data-icon="arrowRight" data-size="18"></span>
+                    <span class="spin"></span>
+                    <span class="check" data-icon="check" data-size="20"></span>
+                </button>
+            </form>
+
+            <p class="au-foot au-in">New to SmartCart? <a href="signup.html" data-switch>Create a free account</a></p>
+            <div class="au-trust au-in">
+                <span><span data-icon="shield" data-size="14"></span> BCrypt-hashed passwords</span>
+                <span><span data-icon="lock" data-size="14"></span> CSRF-protected sessions</span>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

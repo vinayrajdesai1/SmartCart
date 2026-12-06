@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — SmartCart</title>
+    <meta name="theme-color" content="#08080b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="signup">
+
+<div class="au">
+    <aside class="au-stage" aria-hidden="true">
+        <div class="au-aurora"><span></span><span></span><span></span></div>
+        <div class="au-grid"></div>
+
+        <div class="au-top">
+            <a href="index.html" class="brand brand-light" data-brand tabindex="-1"></a>
+            <span class="au-pill"><i class="au-dot"></i> Free forever · no card needed</span>
+        </div>
+
+        <div class="au-copy">
+            <h1 class="au-hero">
+                <span class="w"><span>Join</span></span> <span class="w"><span style="animation-delay:.08s">in</span></span>
+                <span class="w"><span style="animation-delay:.16s">seconds.</span></span><br>
+                <span class="w"><span style="animation-delay:.24s">Save</span></span> <span class="w"><span style="animation-delay:.32s">on</span></span><br>
+                <span class="au-rotator" data-rotate="every order.,flash deals.,your setup."></span>
+            </h1>
+            <p class="au-sub">Start free. Upgrade to Premium or VIP any time from your account to unlock member pricing on everything.</p>
+
+            <div class="au-tiers">
+                <div class="au-tier"><small>REGULAR</small><span class="pct">0%<sub>off</sub></span><p>Free forever</p></div>
+                <div class="au-tier"><small>PREMIUM</small><span class="pct">5%<sub>off</sub></span><p>₹999 / year</p></div>
+                <div class="au-tier vip"><small>VIP ★</small><span class="pct">10%<sub>off</sub></span><p>₹2,999 / year</p></div>
+            </div>
+
+            <div class="au-ticker" data-ticker>
+                <div><span class="ic-wrap" data-icon="zap" data-size="16"></span><span><b>Flash sales</b> · grab a deal before it's gone</span></div>
+                <div><span class="ic-wrap" data-icon="truck" data-size="16"></span><span><b>Live tracking</b> · every step, the moment it happens</span></div>
+                <div><span class="ic-wrap" data-icon="heart" data-size="16"></span><span><b>Wishlist</b> · save favourites for later</span></div>
+                <div><span class="ic-wrap" data-icon="tag" data-size="16"></span><span><b>Coupons</b> · stack them on top of member prices</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="au-main">
+        <a href="index.html" class="au-back"><span data-icon="arrowLeft" data-size="16"></span> Back to shop</a>
+
+        <div class="au-card">
+            <nav class="au-switch" data-active="signup" aria-label="Sign in or create an account">
+                <span class="au-switch-pill"></span>
+                <a href="login.html" data-switch>Sign in</a>
+                <a href="signup.html" aria-current="page">Create account</a>
+            </nav>
+
+            <h2 class="au-title au-in">Create your account</h2>
+            <p class="au-caption au-in">Takes less than a minute. You'll be signed in right away.</p>
+
+            <div class="au-alert" id="authAlert" role="alert"></div>
+
+            <form id="signupForm" novalidate>
+                <div class="au-field au-in" data-check="name">
+                    <span class="lead" data-icon="user" data-size="19"></span>
+                    <input type="text" id="name" name="name" placeholder="Full name" autocomplete="name" maxlength="80" required>
+                    <label for="name">Full name</label>
+                    <span class="tick" data-icon="check" data-size="14"></span>
+                </div>
+                <div class="au-field au-in" data-check="email">
+                    <span class="lead" data-icon="mail" data-size="19"></span>
+                    <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+                    <label for="email">Email address</label>
+                    <span class="tick" data-icon="check" data-size="14"></span>
+                </div>
+                <p class="au-hint" id="emailHint"></p>
+                <div class="au-field has-eye au-in" data-check="password">
+                    <span class="lead" data-icon="lock" data-size="19"></span>
+                    <input type="password" id="password" name="password" placeholder="Password" autocomplete="new-password" required>
+                    <label for="password">Create a password</label>
+                    <span class="tick" data-icon="check" data-size="14"></span>
+                    <button type="button" class="au-eye" data-eye="password" aria-label="Show password"><span class="ic-on" data-icon="eye" data-size="19"></span><span class="ic-off" data-icon="eyeOff" data-size="19"></span></button>
+                </div>
+                <div class="au-caps" id="capsWarn"><span data-icon="alert" data-size="14"></span> Caps Lock is on</div>
+                <div class="au-strength au-in" id="strength" data-score="0">
+                    <div class="au-bars"><i></i><i></i><i></i><i></i></div>
+                    <div class="au-strength-row">
+                        <div class="au-rules">
+                            <span class="au-rule" data-rule="len"><span class="dot" data-icon="check" data-size="11"></span>8+ characters</span>
+                            <span class="au-rule" data-rule="letter"><span class="dot" data-icon="check" data-size="11"></span>A letter</span>
+                            <span class="au-rule" data-rule="digit"><span class="dot" data-icon="check" data-size="11"></span>A number</span>
+                        </div>
+                        <span class="au-label" id="strengthLabel"></span>
+                    </div>
+                </div>
+                <div class="au-field au-in" data-check="confirm">
+                    <span class="lead" data-icon="shield" data-size="19"></span>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" autocomplete="new-password" required>
+                    <label for="confirmPassword">Confirm password</label>
+                    <span class="tick" data-icon="check" data-size="14"></span>
+                </div>
+                <p class="au-hint" id="confirmHint"></p>
+
+                <button type="submit" class="au-submit au-in" id="signupBtn">
+                    <span class="label">Create account</span>
+                    <span class="arrow" data-icon="arrowRight" data-size="18"></span>
+                    <span class="spin"></span>
+                    <span class="check" data-icon="check" data-size="20"></span>
+                </button>
+                <p class="au-terms">Every new account starts on the free Regular plan.</p>
+            </form>
+
+            <p class="au-foot">Already have an account? <a href="login.html" data-switch>Sign in</a></p>
+        </div>
+    </main>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout — SmartCart</title>
+    <meta name="theme-color" content="#0b0b0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+
+<script>
+    fetch('api/user/me').then(r => r.json()).then(d => {
+        if (d.loggedIn && d.isAdmin === true) window.location.replace('admin.html');
+    }).catch(() => {});
+</script>
+
+<div id="site-header"></div>
+
+<main class="page">
+    <div class="container">
+        <nav class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight" data-size="14"></span><a href="cart.html">Bag</a><span data-icon="chevronRight" data-size="14"></span><span>Checkout</span></nav>
+        <div class="page-title">
+            <h1>Checkout</h1>
+            <div class="steps">
+                <span class="st done"><i data-icon="check" data-size="13"></i><span class="lbl">Bag</span></span><span class="bar"></span>
+                <span class="st now"><i>2</i><span class="lbl">Delivery</span></span><span class="bar"></span>
+                <span class="st"><i>3</i><span class="lbl">Confirmation</span></span>
+            </div>
+        </div>
+
+        <div class="checkout-grid">
+            <div>
+                <form id="checkoutForm" onsubmit="return placeOrder(event)">
+                    <div class="co-card card-surface">
+                        <div class="co-step-head">
+                            <span class="co-step-num">1</span>
+                            <h2>Delivery address</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="co-name">Full name</label>
+                                <input id="co-name" type="text" required placeholder="Priya Sharma" autocomplete="name">
+                            </div>
+                            <div class="field">
+                                <label for="co-phone">Mobile number</label>
+                                <input id="co-phone" type="tel" required maxlength="10" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number" autocomplete="tel">
+                            </div>
+                            <div class="field full">
+                                <label for="co-address">Address</label>
+                                <input id="co-address" type="text" required placeholder="Flat / house no., street, area" autocomplete="street-address">
+                            </div>
+                            <div class="field">
+                                <label for="co-city">City</label>
+                                <input id="co-city" type="text" required placeholder="Mumbai" autocomplete="address-level2">
+                            </div>
+                            <div class="field">
+                                <label for="co-state">State</label>
+                                <input id="co-state" type="text" required placeholder="Maharashtra" autocomplete="address-level1">
+                            </div>
+                            <div class="field">
+                                <label for="co-pincode">PIN code</label>
+                                <input id="co-pincode" type="text" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="400001" autocomplete="postal-code">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="co-card card-surface">
+                        <div class="co-step-head">
+                            <span class="co-step-num">2</span>
+                            <h2>Payment</h2>
+                            <span class="pill pill-green"><span data-icon="lock" data-size="12"></span> Secure</span>
+                        </div>
+                        <div class="pay-option selected">
+                            <span class="radio"></span>
+                            <span data-icon="rupee" data-size="22"></span>
+                            <div><b>Pay on delivery</b><small>Cash or UPI when your order arrives</small></div>
+                        </div>
+                        <div class="pay-option disabled">
+                            <span class="radio"></span>
+                            <span data-icon="card" data-size="22"></span>
+                            <div><b>Card / UPI / Net banking</b><small>Online payments are coming soon</small></div>
+                            <span class="pill">Soon</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="checkout-summary">
+                <div class="side-box summary card-surface">
+                    <h3>Order summary</h3>
+                    <div class="co-deliver-to">
+                        <div class="co-deliver-label">Delivering to</div>
+                        <div class="co-deliver-name" id="coDeliverName">Customer</div>
+                        <div class="co-deliver-addr" id="coDeliverAddr">Add your delivery address</div>
+                        <div class="co-deliver-eta" id="coDeliverEta"></div>
+                    </div>
+
+                    <div class="co-items-head"><span>Items</span><span class="co-items-sub" id="coItemsSub">—</span></div>
+                    <div id="checkoutItems" class="checkout-items-amz"></div>
+
+                    <div class="side-row"><span>Subtotal</span><span id="s-subtotal">₹0</span></div>
+                    <div class="side-row discount"><span>Bulk discount</span><span id="s-bulk">-₹0</span></div>
+                    <div class="side-row discount"><span>Electronics deal</span><span id="s-cat">-₹0</span></div>
+                    <div class="side-row discount"><span>Member discount</span><span id="s-cust">-₹0</span></div>
+                    <div class="side-row discount"><span>Coupon</span><span id="s-coupon">-₹0</span></div>
+                    <div class="side-row"><span>Delivery</span><span style="color:var(--green)">Free</span></div>
+                    <div class="side-row"><span>GST (18%)</span><span id="s-gst">₹0</span></div>
+                    <div class="side-row total"><span>Total</span><span id="s-final">₹0</span></div>
+                    <div class="savings-banner" id="savingsBanner"></div>
+
+                    <button type="button" class="co-place-btn" style="margin-top:18px" onclick="placeOrder()"><span data-icon="lock" data-size="17"></span> Place order</button>
+                    <div class="co-legal">By placing your order you agree to SmartCart's <a href="#">terms</a> and <a href="#">privacy policy</a>.</div>
+                    <div class="customer-display">Pricing tier <b id="custType">REGULAR</b></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

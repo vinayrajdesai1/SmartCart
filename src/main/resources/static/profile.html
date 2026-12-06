@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My account — SmartCart</title>
+    <meta name="theme-color" content="#0b0b0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile">
+
+<script>
+    fetch('api/user/me').then(r => r.json()).then(d => {
+        if (d.loggedIn && d.isAdmin === true) window.location.replace('admin.html');
+    }).catch(() => {});
+</script>
+
+<div id="site-header"></div>
+
+<main class="page">
+    <div class="container">
+        <nav class="crumbs"><a href="index.html">Home</a><span data-icon="chevronRight" data-size="14"></span><span>My account</span></nav>
+
+        <div class="account-layout">
+            <aside class="account-sidebar card-surface">
+                <div class="account-user">
+                    <div class="account-avatar" id="sidebarAvatar">?</div>
+                    <div>
+                        <div class="account-hello">Signed in as</div>
+                        <div class="account-name" id="sidebarName">User</div>
+                    </div>
+                </div>
+                <nav class="account-nav">
+                    <div class="nav-item active" data-panel="panel-orders" onclick="switchAccountPanel('panel-orders', this)"><span data-icon="package" data-size="18"></span><span>My orders</span></div>
+                    <div class="nav-item" data-panel="panel-membership" onclick="switchAccountPanel('panel-membership', this)"><span data-icon="crown" data-size="18"></span><span>Membership</span></div>
+                    <div class="nav-item" data-panel="panel-coupons" onclick="switchAccountPanel('panel-coupons', this)"><span data-icon="tag" data-size="18"></span><span>Coupons</span></div>
+                    <div class="nav-item" data-panel="panel-account" onclick="switchAccountPanel('panel-account', this)"><span data-icon="user" data-size="18"></span><span>Account details</span></div>
+                    <div class="nav-item" onclick="location.href='wishlist.html'"><span data-icon="heart" data-size="18"></span><span>Wishlist</span></div>
+                    <div class="nav-item logout-item" onclick="logout()"><span data-icon="logout" data-size="18"></span><span>Log out</span></div>
+                </nav>
+            </aside>
+
+            <div class="account-main">
+                <div class="profile-head-compact">
+                    <div class="profile-avatar" id="avatar">?</div>
+                    <div class="profile-info" style="position:relative;z-index:1">
+                        <h1 id="profileName">Loading…</h1>
+                        <div class="email" id="profileEmail"></div>
+                        <span class="profile-tier-badge" id="profileTier">REGULAR</span>
+                    </div>
+                    <div class="profile-stats">
+                        <div><b id="statOrdersCount">0</b><span>Orders</span></div>
+                        <div><b id="statSpent">₹0</b><span>Total spent</span></div>
+                        <div><b id="statSaved">₹0</b><span>Total saved</span></div>
+                    </div>
+                </div>
+
+                <section id="panel-orders" class="account-panel active">
+                    <h2 class="panel-title">My orders</h2>
+                    <div id="myOrdersList" class="my-orders-list">
+                        <div class="orders-loading">Loading your orders…</div>
+                    </div>
+                </section>
+
+                <section id="panel-membership" class="account-panel">
+                    <h2 class="panel-title">Membership</h2>
+                    <div id="memberGrid"></div>
+                </section>
+
+                <section id="panel-coupons" class="account-panel">
+                    <h2 class="panel-title">Your coupons</h2>
+                    <div class="coupons-list">
+                        <div class="coupon-card">
+                            <div class="coupon-code">SAVE10</div>
+                            <div class="coupon-desc"><div><b>10% off</b> on bags over ₹3,000</div><div class="coupon-sub">Max discount ₹1,000</div></div>
+                            <button class="coupon-copy" onclick="copyCoupon('SAVE10', this)">Copy</button>
+                        </div>
+                        <div class="coupon-card">
+                            <div class="coupon-code">SAVE15</div>
+                            <div class="coupon-desc"><div><b>15% off</b> on bags over ₹7,000</div><div class="coupon-sub">Max discount ₹2,000</div></div>
+                            <button class="coupon-copy" onclick="copyCoupon('SAVE15', this)">Copy</button>
+                        </div>
+                        <div class="coupon-card">
+                            <div class="coupon-code">FLAT500</div>
+                            <div class="coupon-desc"><div><b>₹500 off</b> on bags over ₹5,000</div><div class="coupon-sub">Flat discount</div></div>
+                            <button class="coupon-copy" onclick="copyCoupon('FLAT500', this)">Copy</button>
+                        </div>
+                        <div class="coupon-card vip-coupon">
+                            <div class="coupon-code">VIP20</div>
+                            <div class="coupon-desc"><div><b>20% off</b> · VIP members only</div><div class="coupon-sub">Min ₹10,000 · Max ₹3,000</div></div>
+                            <button class="coupon-copy" onclick="copyCoupon('VIP20', this)">Copy</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="panel-account" class="account-panel">
+                    <h2 class="panel-title">Account details</h2>
+                    <div class="account-info card-surface">
+                        <div class="info-row"><span class="label">Full name</span><span class="value" id="infoName">—</span></div>
+                        <div class="info-row"><span class="label">Email</span><span class="value" id="infoEmail">—</span></div>
+                        <div class="info-row"><span class="label">Customer ID</span><span class="value" id="infoId">—</span></div>
+                        <div class="info-row"><span class="label">Pricing tier</span><span class="value" id="infoTier">—</span></div>
+                    </div>
+                    <div class="profile-actions">
+                        <a href="index.html#shop" class="btn btn-dark">Continue shopping</a>
+                        <a href="cart.html" class="btn btn-ghost">View bag</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/layout.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
